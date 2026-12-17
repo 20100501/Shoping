@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURA WEAR — Zamonaviy kiyim do‘koni</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            qora: '#14181B',
+            yashil: '#051F20',
+            sunset: '#EA6130'
+          },
+          fontFamily: { sans: ['Inter', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen flex flex-col overflow-x-hidden bg-qora text-sunset">
+  <!-- Header -->
+  <header class="sticky top-0 z-40 w-full bg-yashil border-b-2 border-sunset/20">
+    <nav class="max-w-7xl mx-auto h-20 px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+      <a href="#kolleksiya" class="flex items-center gap-3" aria-label="AURA WEAR bosh sahifa">
+        <span class="w-11 h-11 rounded-2xl bg-sunset shadow-lg flex items-center justify-center">
+          <svg class="w-6 h-6 text-qora" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 7.5 12 4l7 3.5M5 7.5l7 3.5 7-3.5M5 7.5V10c0 5 3.1 8 7 8s7-3 7-8V7.5M12 11v7"/>
+          </svg>
+        </span>
+        <span class="text-2xl font-extrabold tracking-tight">AURA<span class="font-normal opacity-80"> WEAR</span></span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-8 font-semibold">
+        <a class="nav-link" href="#kolleksiya">Bosh sahifa</a>
+        <a class="nav-link" href="#kolleksiya">Yangi kolleksiya</a>
+        <a class="nav-link" href="#kolleksiya">Erkaklar va Ayollar</a>
+      </div>
+
+      <div class="flex items-center gap-3 sm:gap-4">
+        <button class="btn-sunset px-4 py-2.5 rounded-2xl font-bold shadow-lg flex items-center gap-2" onclick="openPurchasesModal()">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L21 8H6"/>
+            <circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/>
+          </svg>
+          <span class="hidden sm:inline">Xaridlarim</span>
+          <span id="cart-badge" class="bg-qora text-sunset text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+        </button>
+        <button class="btn-sunset w-11 h-11 rounded-2xl flex items-center justify-center" onclick="openProfileModal()" aria-label="Profil">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5Z"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero banner -->
+  <section class="bg-yashil pt-8 pb-14 px-4 sm:px-6 lg:px-8 border-b-2 border-sunset/15">
+    <div class="max-w-7xl mx-auto bg-qora rounded-3xl border-2 border-sunset/25 p-8 sm:p-12 lg:p-16 flex flex-col lg:flex-row items-center justify-between gap-10">
+      <div class="max-w-2xl space-y-6 text-center lg:text-left">
+        <span class="inline-block bg-yashil text-sunset border border-sunset/30 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider">2026 Kuz / Qish Kolleksiyasi</span>
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight">O'z uslubingizni yangi darajaga olib chiqing</h1>
+        <p class="text-sunset/80 text-base sm:text-lg leading-relaxed">Yuqori sifatli matolar, zamonaviy bichim va qulaylik uyg'unligi. O'zingizga mos kiyimlarni tanlang va bir tugma bilan xarid qiling.</p>
+        <a href="#kolleksiya" class="btn-sunset inline-flex items-center gap-2 px-8 py-4 rounded-2xl font-extrabold text-base sm:text-lg shadow-xl">
+          Kolleksiyani ko'rish
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m-7-7 7 7 7-7"/></svg>
+        </a>
+      </div>
+      <div class="w-full max-w-md lg:max-w-sm rounded-3xl overflow-hidden border-2 border-sunset/40 bg-yashil p-3 shadow-2xl">
+        <img class="w-full h-72 sm:h-80 object-cover rounded-2xl" src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x700/051F20/EA6130?text=AURA+WEAR'" alt="AURA WEAR kolleksiyasidan kiyim">
+      </div>
+    </div>
+  </section>
+
+  <!-- Mahsulotlar -->
+  <main id="kolleksiya" class="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-14">
+    <div class="flex flex-col sm:flex-row justify-between sm:items-end gap-6 mb-10">
+      <div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold">Saralangan Kiyimlar</h2>
+        <p class="text-sunset/75 mt-2 text-sm sm:text-base">Har bir mahsulot maxsus dizayn va yuqori sifat kafolatiga ega</p>
+      </div>
+      <div id="category-filters" class="flex flex-wrap gap-2.5">
+        <button class="filter-btn active-filter px-5 py-2.5 rounded-2xl text-sm font-bold" data-cat="all">Barchasi</button>
+        <button class="filter-btn px-5 py-2.5 rounded-2xl text-sm font-bold" data-cat="ustki">Ustki kiyimlar</button>
+        <button class="filter-btn px-5 py-2.5 rounded-2xl text-sm font-bold" data-cat="shimlar">Shimlar</button>
+      </div>
+    </div>
+    <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-yashil border-t-2 border-sunset/20 py-8 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <span class="w-3 h-3 rounded-full bg-sunset"></span>
+        <span class="font-extrabold text-lg">AURA WEAR</span>
+      </div>
+      <p class="text-sunset/75 text-sm text-center">© 2026 AURA WEAR Online Kiyim Do'koni. Barcha huquqlar himoyalangan.</p>
+    </div>
+  </footer>
+
+  <!-- Xaridlarim modali -->
+  <div id="purchases-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="purchases-title">
+    <div class="modal-panel max-w-lg">
+      <div class="p-6 border-b border-sunset/20 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 bg-sunset rounded-2xl flex items-center justify-center">
+            <svg class="w-6 h-6 text-qora" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L21 8H6"/></svg>
+          </span>
+          <h3 id="purchases-title" class="text-xl font-extrabold">Xarid qilingan kiyimlar</h3>
+        </div>
+        <button class="btn-sunset w-9 h-9 rounded-xl flex items-center justify-center" onclick="closePurchasesModal()" aria-label="Yopish">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m18 6-12 12M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="purchased-items-list" class="p-6 overflow-y-auto space-y-4 flex-grow"></div>
+      <div class="p-6 bg-qora border-t border-sunset/20 flex items-center justify-between gap-4">
+        <div>
+          <p class="text-xs tracking-wider text-sunset/75 font-semibold uppercase">Jami xarid summasi:</p>
+          <p id="total-spent" class="text-xl sm:text-2xl font-extrabold">0 so'm</p>
+        </div>
+        <button class="btn-sunset px-6 py-3 rounded-2xl font-extrabold text-sm" onclick="closePurchasesModal()">Davom etish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profil modali -->
+  <div id="profile-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="profile-title">
+    <div class="modal-panel max-w-md">
+      <div class="p-6 border-b border-sunset/20 flex items-center justify-between">
+        <h3 id="profile-title" class="text-xl font-extrabold">Foydalanuvchi Profili</h3>
+        <button class="btn-sunset w-9 h-9 rounded-xl flex items-center justify-center" onclick="closeProfileModal()" aria-label="Yopish">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m18 6-12 12M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-6 space-y-6">
+        <div class="bg-qora p-4 rounded-2xl border border-sunset/25 flex items-center gap-4">
+          <div class="w-16 h-16 bg-sunset rounded-2xl flex items-center justify-center">
+            <svg class="w-9 h-9 text-qora" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5Z"/></svg>
+          </div>
+          <div>
+            <p class="text-lg font-extrabold">Azizbek Karimov</p>
+            <p class="text-sm text-sunset/75">Premium Mijoz • Toshkent</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="bg-qora p-4 rounded-2xl border border-sunset/20 text-center">
+            <p class="text-xs text-sunset/75">Xaridlar soni</p>
+            <p id="profile-order-count" class="text-2xl font-extrabold">0 ta</p>
+          </div>
+          <div class="bg-qora p-4 rounded-2xl border border-sunset/20 text-center">
+            <p class="text-xs text-sunset/75">Status</p>
+            <p class="text-lg font-extrabold">VIP A'zo</p>
+          </div>
+        </div>
+        <button class="btn-sunset w-full py-3.5 rounded-2xl font-extrabold" onclick="closeProfileModal(); openPurchasesModal()">Xarid qilgan kiyimlarni ko'rish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast xabarnoma -->
+  <div id="toast" class="toast fixed bottom-6 right-6 z-50 flex items-center gap-3 bg-sunset text-qora px-6 py-4 rounded-2xl shadow-2xl border-2 border-qora font-extrabold pointer-events-none">
+    <svg class="w-6 h-6 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+    <span id="toast-text"></span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

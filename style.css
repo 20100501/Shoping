@@ -1,0 +1,144 @@
+/* AURA WEAR — qo'shimcha stillar */
+:root {
+  --qora: #14181B;
+  --yashil: #051F20;
+  --sunset: #EA6130;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+::selection {
+  background: var(--sunset);
+  color: var(--qora);
+}
+
+.btn-sunset {
+  background: var(--sunset);
+  color: var(--qora);
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.btn-sunset:hover {
+  opacity: 0.92;
+  transform: scale(1.02);
+}
+
+.btn-sunset:active {
+  transform: scale(0.97);
+}
+
+.nav-link {
+  color: var(--sunset);
+  transition: opacity 0.2s;
+}
+
+.nav-link:hover {
+  opacity: 0.75;
+}
+
+.filter-btn {
+  background: var(--yashil);
+  color: var(--sunset);
+  border: 1px solid rgba(234, 97, 48, 0.3);
+  transition: border-color 0.2s, transform 0.2s, opacity 0.2s;
+}
+
+.filter-btn:hover {
+  border-color: var(--sunset);
+}
+
+.filter-btn.active-filter {
+  background: var(--sunset);
+  color: var(--qora);
+  border-color: var(--sunset);
+}
+
+.product-card {
+  background: var(--yashil);
+  border: 2px solid var(--yashil);
+  border-radius: 26px;
+  padding: 1.25rem;
+  box-shadow: 0 20px 25px -5px rgba(20, 24, 27, 0.45);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--sunset);
+  box-shadow: 0 20px 35px -15px rgba(234, 97, 48, 0.25);
+}
+
+.product-img {
+  transition: transform 0.5s;
+}
+
+.product-card:hover .product-img {
+  transform: scale(1.06);
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(20, 24, 27, 0.85);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.modal-backdrop.hidden {
+  display: none;
+}
+
+.modal-panel {
+  width: 100%;
+  max-height: 88vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--yashil);
+  color: var(--sunset);
+  border: 2px solid var(--sunset);
+  border-radius: 1.5rem;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+}
+
+.toast {
+  opacity: 0;
+  transform: translateY(6rem);
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.toast.toast-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
